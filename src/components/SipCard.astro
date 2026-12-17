@@ -1,0 +1,32 @@
+---
+---
+<section class="sip">
+  <div class="copy">
+    <span class="label">Currently building</span>
+    <div class="head"><img src="/img/sip-icon.png" alt="SipSensei app icon" width="60" height="60" /><h2>SipSensei</h2></div>
+    <p class="lede">I got tired of water apps hiding the basics behind a subscription, so I built my own. A ninja drop earns belts as you hit your goal, and the goal adapts to your weight, workouts and the weather. Everything essential is free.</p>
+    <p class="note">Started in the FHNW module AI-Assisted Programming: designed independently and built in SwiftUI with AI assistance. Now it's growing into a full app.</p>
+    <p class="mono">SwiftUI · SwiftData · HealthKit · widgets</p>
+    <div class="btns-l">
+      <a class="link" href="https://github.com/NotSchebs/BeWaterMyFriend">Read the code →</a>
+    </div>
+  </div>
+  <div class="shots">
+    <img src="/img/sip-today.webp" alt="SipSensei Today screen" width="160" height="348" loading="lazy" />
+    <img src="/img/sip-stats.webp" alt="SipSensei Stats screen" width="160" height="348" loading="lazy" />
+  </div>
+</section>
+<style>
+  .sip { flex-direction: row; flex-wrap: wrap; gap: 40px; align-items: center; padding: 36px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); }
+  .copy { flex: 999 1 380px; display: flex; flex-direction: column; gap: 14px; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .head img { border-radius: 15px; }
+  .head h2 { font-size: 40px; }
+  .lede { font-size: 17px; max-width: none; }
+  .note { font-size: 15px; color: var(--muted); }
+  .btns-l { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 4px; font-size: 15px; }
+  .shots { flex: 1 1 340px; display: flex; justify-content: center; gap: 14px; padding-bottom: 18px; }
+  .shots img { width: 160px; height: 348px; object-fit: cover; border-radius: 26px; border: 5px solid #0B1324; transform: rotate(-3deg); }
+  .shots img + img { transform: rotate(3deg) translateY(18px); }
+  @media (max-width: 520px) { .sip { padding: 24px; } .shots img { width: 130px; height: 283px; } }
+</style>

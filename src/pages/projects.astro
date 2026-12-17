@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import SipCard from '../components/SipCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { inTraining, finished, whiteboard } from '../data/site';
+const sections = [['In training', inTraining], ['Finished bouts', finished], ['On the whiteboard', whiteboard]] as const;
+---
+<Base title="Projects">
+  <section>
+    <span class="label">Projects</span>
+    <h1 class="sub">Training log</h1>
+    <p class="lede">What I'm building now, what I've finished, and what's still on the whiteboard.</p>
+  </section>
+  <SipCard />
+  {sections.map(([h, list]) => (
+    <section>
+      <h2>{h}</h2>
+      <div class="grid">{list.map((p) => <ProjectCard p={p} />)}</div>
+    </section>
+  ))}
+</Base>

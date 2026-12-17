@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const links = [
+  { k: 'LinkedIn', v: 'sebastien-bagdasarianz', href: site.linkedin },
+  { k: 'GitHub', v: 'NotSchebs', href: site.github },
+];
+---
+<Base title="Contact">
+  <section>
+    <span class="label">Contact</span>
+    <h1 class="sub">Let's roll.</h1>
+    <p class="lede">If your team could use someone who likes data, apps and early starts, message me on LinkedIn.</p>
+  </section>
+  <section>
+    <div class="rows">
+      {links.map((l) => (
+        <a class="row c" href={l.href}><span class="label">{l.k}</span><span class="v">{l.v}</span><span class="link arrow">→</span></a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .c { align-items: center; padding: 22px 0; }
+  .c .label { flex: 0 0 120px; }
+  .v { flex: 1 1 auto; font-family: var(--f-head); font-weight: 800; font-size: clamp(20px, 3.5vw, 28px); letter-spacing: -.01em; word-break: break-all; }
+</style>

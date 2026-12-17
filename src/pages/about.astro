@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { languages } from '../data/site';
+---
+<Base title="About">
+  <section class="top">
+    <div class="intro">
+      <h1 class="label">About</h1>
+      <p class="lede">I'm Sébastien, a Data Science &amp; AI student at FHNW. I like turning messy data into something people can decide with: a dashboard, a model, or an app that fixes a small daily annoyance.</p>
+    </div>
+    <img class="me" src="/img/portrait.jpg" alt="Portrait of Sébastien Bagdasarianz" width="210" height="260" loading="lazy" />
+  </section>
+
+  <section class="cols">
+    <div class="col">
+      <h2>My path</h2>
+      <p>After my military service I started at ETH Zurich in electrical engineering, then switched to computer science. I learn best by doing, and the theory-heavy exams didn't work out for me. So I took the solid maths from ETH to FHNW's more hands-on Data Science &amp; AI programme, where we work on real industry projects. Most recently I spent six months interning at armasuisse's Cyber-Defence Campus, doing technology monitoring, market analysis and dashboards.</p>
+    </div>
+    <div class="col">
+      <h2>Off the clock</h2>
+      <p>Most mornings start with Brazilian Jiu-Jitsu. I'm a purple belt with one stripe, which is also why this site hands out belts. Otherwise I swim and follow football as a big Real Madrid fan. Getting up for sport every morning takes discipline, which comes from the mats and from my time as a sergeant in the Swiss Army, and it carries over into how I work.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Languages</span>
+    <h2>Polyglot mode</h2>
+    <p class="lede">Born in Geneva with Colombian roots, I grew up speaking French and Spanish at home. We moved to German-speaking Switzerland when I was young, so German and Swiss German came naturally through school. English I learned later, up to C1 with the Cambridge certificate.</p>
+    <div class="rows">
+      {languages.map(([l, lvl]) => <div class="row"><strong class="l">{l}</strong><span class="muted">{lvl}</span></div>)}
+    </div>
+  </section>
+</Base>
+<style>
+  .top { flex-direction: row; flex-wrap: wrap; gap: 64px; align-items: center; justify-content: center; }
+  .intro { flex: 0 1 580px; display: flex; flex-direction: column; gap: 22px; }
+  .me { width: 210px; height: 260px; object-fit: cover; object-position: top; border-radius: 12px; }
+  .cols { flex-direction: row; flex-wrap: wrap; gap: 40px; }
+  .col { flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px; }
+  .col p { color: var(--body); font-size: 17px; }
+  .l { flex: 0 0 220px; font-weight: 600; }
+</style>

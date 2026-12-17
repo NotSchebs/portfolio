@@ -1,0 +1,31 @@
+---
+import { belts } from '../data/site';
+---
+<div class="rows">
+  {belts.map((b) => (
+    <div class="row">
+      <span class="belt" style={`background:${b.color};border-color:${b.border}`} role="img" aria-label={`Belt: ${b.title}`}>
+        <span class="tab">{Array.from({ length: b.stripes }).map((_, i) => <span class="st" style={`left:${3 + i * 6}px`}></span>)}</span>
+      </span>
+      <span class="yr">{b.year}</span>
+      <span class="txt"><strong>{b.title}</strong><span class="muted">{b.line}</span></span>
+    </div>
+  ))}
+  <div class="row">
+    <span class="belt next" aria-hidden="true"></span>
+    <span class="yr accent">next</span>
+    <span class="txt"><strong>Your team? <a class="link" href="/contact">Let's talk →</a></strong></span>
+  </div>
+</div>
+<style>
+  .row { align-items: center; }
+  .belt { flex: 0 0 120px; height: 14px; border-radius: 3px; border: 1px solid; position: relative; }
+  .belt.next { border: 1.5px dashed var(--dash); }
+  .tab { position: absolute; right: 12px; top: -1px; width: 28px; height: 14px; background: #1C1917; }
+  .st { position: absolute; top: 0; width: 3px; height: 14px; background: #fff; }
+  .yr { flex: 0 0 90px; font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+  .yr.accent { color: var(--accent); }
+  .txt { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .txt strong { font-weight: 600; }
+  .txt .muted { font-size: 15px; }
+</style>

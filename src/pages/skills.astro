@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { skills, softSkills, certs } from '../data/site';
+---
+<Base title="Skills">
+  <section>
+    <span class="label">Skills</span>
+    <h1 class="sub">What's in the gym bag</h1>
+    <p class="lede">The tools I reach for, and the skills that don't fit in a requirements.txt.</p>
+  </section>
+  <section>
+    <h2>Technical skills</h2>
+    <div class="grid">
+      {skills.map((s) => (
+        <div class="card"><span class="label">{s.group}</span><ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+  </section>
+  <section>
+    <h2>Soft skills</h2>
+    <div class="grid">
+      {softSkills.map((s) => <div class="card"><h3>{s.group}</h3><p>{s.text}</p></div>)}
+    </div>
+  </section>
+  <section>
+    <h2>Certifications</h2>
+    <div class="rows">{certs.map((c) => <div class="row">{c}</div>)}</div>
+  </section>
+</Base>
+<style>
+  .chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font-family: var(--f-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+</style>
